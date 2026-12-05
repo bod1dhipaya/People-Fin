@@ -109,13 +109,13 @@ button.pw{border:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
 </head>
 <body>
 <main class="w">
-<header class='hero'><div class='lgrow'><span><img alt='People Fin' src='/_blob/cc4f028d417f5199d979e858006c327d'></span><span><img alt='ทิพยประกันภัย' src='/_blob/ba59a2b0fd820968e228543d88832cad'></span></div>
+<header class='hero'><div class='lgrow'><span><img alt='People Fin' src='https://www.peoplefin.co/wp-content/uploads/2025/11/logoheader1.png'></span><span><img alt='ทิพยประกันภัย' src='https://ft.tipinsure.com/files/coverage/amazon_pa/logo_dhipaya.png'></span></div>
   
   <h1>ลงทะเบียนเข้าร่วมประชุมแนะนำ People Fin</h1>
   <p>ประชุมออนไลน์ผ่าน Zoom เพื่อรับฟังวิธีการใช้โครงการผ่อนเงินสดประกันภัยรถยนต์ People Fin ภายในงานจะมีการแนะนำรางวัลจาก People Fin ด้วย</p>
   <p class="note">ขอความร่วมมือตัวแทนและนายหน้าเข้าร่วมรับฟัง เพื่อนำโครงการไปขยายงานและเพิ่มเบี้ยให้ได้มากที่สุด</p>
 </header>
-<div class='tabs'><button class='tab on' id='t1' type='button'>📝 ลงทะเบียน</button></div>
+<div class='tabs'><button class='tab on' id='t1' type='button'>📝 ลงทะเบียน</button><button class='tab' id='t2' type='button'>🔒 สรุปผู้ลงทะเบียน</button></div>
 <div id='pReg'>
 
 <section class="card">
@@ -156,6 +156,11 @@ button.pw{border:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
 <section class="card hide" id="ok"></section>
 
 </div>
+<section class='card hide' id='pSum'>
+  <h2>สรุปผู้ลงทะเบียน</h2>
+  <p class='mut'>สำหรับผู้จัด กรุณาเข้าสู่ระบบด้วยบัญชี Google ผู้จัด แล้วกรอกรหัสผ่านเพื่อดูรายชื่อและดาวน์โหลด Excel</p>
+  <a class='btn' href='https://script.google.com/macros/s/AKfycbzF6x0yGFxeS0XJvK0jWh77l4C-1iID5JvVS5fq8K7HvnOJE6dVzQDa-Vk__1kj6h-l/exec?page=admin' target='_blank' rel='noopener noreferrer'>เปิดหน้าสรุปผู้ลงทะเบียน</a>
+</section>
 </main>
 
 <script>
@@ -303,4 +308,13 @@ $('#go').onclick=async()=>{
   finally{$('#go').disabled=false}
 };
 
+
+function showTab(summary){
+  $('#pReg').classList.toggle('hide',summary);
+  $('#pSum').classList.toggle('hide',!summary);
+  $('#t1').classList.toggle('on',!summary);
+  $('#t2').classList.toggle('on',summary);
+}
+$('#t1').onclick=()=>showTab(false);
+$('#t2').onclick=()=>showTab(true);
 </script></body></html>
