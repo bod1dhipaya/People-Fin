@@ -346,6 +346,7 @@ function summaryCards(rows){
     const branches=[...new Set([...r.b,...region.branches.keys()])].map(b=>[b,n(b)]).sort((a,b)=>b[1]-a[1]);
     return [{title:r.n,dept:r.d,n:region.total,session:ses(r)[0],branches}];
   });
+  cards.sort((a,b)=>b.n-a.n);
   return {cards,metrics:[['ผู้ลงทะเบียนทั้งหมด (คน)',rows.length],[DN[1],departments[1]],[DN[2],departments[2]]]};
 }
 const summarySession=x=>DN[x.dept]+' · '+DT[x.session[1]]+' '+x.session[2]+' น.';
@@ -353,7 +354,7 @@ function renderDash(){
   const {cards,metrics}=summaryCards(counts);
   $('#stats').innerHTML='<div class="stats">'+metrics.map(([label,value],i)=>
     `<div class='st ${i===0?'main':''}'><em>${i===0?'👥':'🏢'}</em><b>${value}</b><span>${esc(label)}</span></div>`).join('')+'</div>';
-  $('#rcards').innerHTML=cards.sort((a,b)=>b.n-a.n).map(x=>
+  $('#rcards').innerHTML=cards.map(x=>
     `<div class='dbox'><div class='hd'><div class='nm'>${esc(x.title)}<small>${esc(summarySession(x))}</small></div><div class='tot'>${x.n}</div></div>${x.branches.map(([b,n])=>`<div class='br'><span>สาขา${esc(b)}</span><b>${n}</b></div>`).join('')}</div>`).join('');
 }
 const summaryDate=new Intl.DateTimeFormat('th-TH-u-ca-buddhist-nu-latn',{
@@ -431,6 +432,7 @@ $('#xl').onclick=async()=>{
   const bx=[],bs=[];
   RO.forEach(r=>{r.b.forEach(b=>{const n=cnt[r.id+'|'+b]||0;bs.push([DN[r.d],r.n,b,n]);if(r.bs)bx.push([DN[r.d],r.n+' · สาขา'+b,ses(r,b)[0][1],n])});if(!r.bs)bx.push([DN[r.d],r.n,ses(r)[0][1],counts.filter(d=>d.regionId===r.id).length])});
   bx.sort((a,z)=>z[3]-a[3]);
+  bs.sort((a,z)=>z[3]-a[3]);
   const s=[['สรุปตามรอบประชุม'],['ลำดับ','ฝ่าย','ภาค / สาขา','วันที่ประชุม','จำนวน (คน)']].concat(bx.map((x,i)=>[i+1,x[0],x[1],DT[x[2]],x[3]]),[['','รวมทั้งหมด','','',counts.length],[],['แยกรายสาขา'],['ฝ่าย','ภาค','สาขา','จำนวน (คน)']],bs);
   const names=[['ฝ่าย','ภาค','สาขา','ชื่อเล่น','ชื่อ','นามสกุล','เบอร์โทร','รอบประชุม']];
   for(const d of regs.slice().sort((a,b)=>a.dept.localeCompare(b.dept,'th')||a.region.localeCompare(b.region,'th')||a.branch.localeCompare(b.branch,'th')||a.at-b.at)){
