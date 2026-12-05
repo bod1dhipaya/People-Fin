@@ -274,7 +274,7 @@ async function copyZ(b){
 document.addEventListener('click',e=>{const b=e.target.closest('.zcp');if(b)copyZ(b)});
 function zoomHtml(rec){
   const z=registrationZoom,ok=typeof z.link==='string'&&z.link.indexOf('https://')===0;
-  return ok?`<a class='btn' href='${esc(z.link)}' target='_blank' rel='noopener'>เข้าร่วมประชุม Zoom</a> <button type='button' class='btn alt zcp' data-t='${esc('ลิงก์ประชุม Zoom: '+z.link+(z.pass?String.fromCharCode(10)+'รหัสผ่าน: '+z.pass:''))}'>📋 คัดลอกลิงก์ + รหัสผ่าน</button>${z.pass?`<button type='button' class='pw pwtog' data-p='${esc(z.pass)}'>🔒 กดเพื่อดูรหัสผ่าน</button>`:''}`:`<p class='note'>⏳ ผู้จัดกำลังขอลิงก์ Zoom จากฝ่าย IT ลิงก์จะแสดงในหน้านี้เมื่อพร้อม กลับมาเปิดหน้านี้อีกครั้งได้</p>`;
+  return ok?`<a class='btn' href='${esc(z.link)}' target='_blank' rel='noopener'>เข้าร่วมประชุม Zoom</a> <button type='button' class='btn alt zcp' data-t='${esc('ลิงก์ประชุม Zoom: '+z.link+(z.pass?String.fromCharCode(10)+'รหัสผ่าน: '+z.pass:''))}'>📋 คัดลอกลิงก์ + รหัสผ่าน</button>${z.pass?`<button type='button' class='pw pwtog' data-p='${esc(z.pass)}'>🔒 กดเพื่อดูรหัสผ่าน</button>`:''}`:`<p class='note'>⏳ ลิงก์ Zoom จะแจ้งให้ทราบเร็ว ๆ นี้</p>`;
 }
 /* submit */
 async function drawCard(title,rows){
