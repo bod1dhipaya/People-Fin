@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ลงทะเบียนเข้าร่วมประชุม People Fin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3fbfa;--card:#fff;--ink:#12383c;--mut:#4f6f70;--line:#cfeae6;--pri:#8fdcd3;--pri-ink:#0b3438;--pt:#0b6e72;--soft:#e4f6f3;--warn:#fff3d1;--warn-ink:#7a4a00;--bad:#b42318}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--pt:#2dd4bf;--bg:#0d1917;--card:#15262a;--ink:#e6f2ef;--mut:#9bb5ae;--line:#274038;--pri:#2dd4bf;--pri-ink:#04201c;--soft:#173a35;--warn:#3a2d0c;--warn-ink:#ffd98a;--bad:#ff8a80}}
+:root[data-theme="dark"]{color-scheme:dark;--pt:#2dd4bf;--bg:#0d1917;--card:#15262a;--ink:#e6f2ef;--mut:#9bb5ae;--line:#274038;--pri:#2dd4bf;--pri-ink:#04201c;--soft:#173a35;--warn:#3a2d0c;--warn-ink:#ffd98a;--bad:#ff8a80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun","Noto Sans Thai",Tahoma,sans-serif;line-height:1.6;font-size:18px}
+.w{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+header{padding:8px 0 4px}
+.tag{display:inline-block;background:var(--pri);color:var(--pri-ink);font-weight:700;padding:2px 12px;border-radius:99px;font-size:14px}
+h1{font-size:26px;line-height:1.25;margin:10px 0 6px}
+h2{font-size:18px;margin:0 0 10px}
+p{margin:0 0 8px}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.note{background:var(--warn);color:var(--warn-ink);border-radius:10px;padding:10px 12px;font-size:15px}
+.btn{display:inline-block;background:var(--pri);color:var(--pri-ink);border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.6}
+.pw{display:inline-block;background:var(--soft);padding:2px 10px;border-radius:8px;font-weight:700;margin-left:6px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+tr.hl td{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.rg{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.rg b{display:block;margin-bottom:6px}
+.chip{display:inline-block;margin:0 6px 6px 0;padding:4px 11px;border:1px solid var(--pri);color:var(--pri);background:transparent;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.chip:hover{background:var(--soft)}
+label{display:block;font-weight:600;margin:14px 0 5px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.mine{margin-top:14px;background:var(--soft);border-radius:10px;padding:10px 12px;font-weight:600}
+.err{color:var(--bad);font-size:14px;margin-top:10px;min-height:20px}
+.hide{display:none}
+.hero{background:linear-gradient(135deg,#bdeee7,#e4f8ec);border-radius:18px;padding:20px 18px}
+.hero h1,.hero p{color:#0b3438}
+.hero .note{background:#fff3d1;color:#7a4a00}
+h1{font-size:28px}
+h2{font-size:20px}
+.btn{padding:13px 22px;font-size:18px}
+button.pw{border:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;margin:6px 0 0}
+.tabs{display:flex;gap:8px;margin-top:14px}
+.tab{flex:1;font:inherit;font-weight:700;padding:13px 8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tab.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.dh{font-size:18px;margin:16px 0 8px;color:var(--pt)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.st.main{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.st span{display:block;font-size:15px}
+.st b{font-size:40px;line-height:1.1}
+.st i{font-style:normal;font-size:14px;margin-left:4px}
+#rcards{margin-top:14px}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.fh h2{margin:0}
+.clr{background:none;border:0;color:var(--pt);font:inherit;font-size:15px;font-weight:700;text-decoration:underline;cursor:pointer}
+.chk{width:72px;height:72px;margin:0 auto 8px;border-radius:50%;background:#1f9d62;color:#fff;font-size:44px;line-height:72px;text-align:center;font-weight:700}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.rt{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.rt small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.rt>b{font-size:30px;color:var(--pri)}
+.bar{height:8px;background:var(--soft);border-radius:99px;margin:8px 0}
+.bar u{display:block;height:100%;background:var(--pri);border-radius:99px}
+.bl{display:flex;justify-content:space-between;font-size:15px;padding:2px 0}
+.chip{background:var(--soft);border:2px solid var(--pt);color:var(--ink);font-weight:600;font-size:16px;padding:8px 16px;box-shadow:0 2px 0 var(--pt)}
+.chip::before{content:'👆 '}
+.chip:hover{background:var(--pri)}
+.tapnote{background:var(--soft);border-radius:10px;padding:10px 12px;font-weight:600;margin-bottom:10px}
+.btn{border:2px solid #6cc9bf}
+.btn.alt{border-color:var(--line)}
+.st em{font-style:normal;font-size:28px;display:block}
+.st b{font-size:46px}
+.dk{margin-top:0}
+.rw{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rn{font-weight:600}
+.rv{font-size:26px;color:var(--pt)}
+.rw .bar,.rw .bc{grid-column:1/3}
+.bar{height:10px}
+.bar u{background:#5cc7bc}
+.bb{display:inline-block;background:var(--soft);border-radius:99px;padding:2px 10px;margin:0 6px 4px 0;font-size:14px}
+.zbox .btn,.zbox .pw{margin:8px 8px 0 0}
+.lgrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.lgrow span{background:#fff;border-radius:12px;padding:6px 10px;display:flex;align-items:center}
+.lgrow img{height:44px;width:auto;display:block}
+.rrow{display:grid;gap:10px;margin-bottom:10px}
+.rg{border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}
+.rg b{display:block;margin-bottom:8px;font-size:17px}
+.chip{display:block;width:100%;text-align:left;white-space:nowrap;margin:0 0 8px;border-radius:12px}
+@media(max-width:560px){.rrow{grid-template-columns:1fr!important}}
+.row>div:first-child{grid-column:1/-1}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:14px}
+.dbox{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
+.dbox .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.dbox .nm{font-weight:700;font-size:17px}
+.dbox small{display:block;color:var(--mut);font-weight:400;font-size:14px}
+.dbox .tot{font-size:42px;font-weight:700;color:var(--pt);line-height:1}
+.dbox .br{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
+</style>
+</head>
+<body>
+<main class="w">
+<header class='hero'><div class='lgrow'><span><img alt='People Fin' src='/_blob/cc4f028d417f5199d979e858006c327d'></span><span><img alt='ทิพยประกันภัย' src='/_blob/ba59a2b0fd820968e228543d88832cad'></span></div>
+  
+  <h1>ลงทะเบียนเข้าร่วมประชุมแนะนำ People Fin</h1>
+  <p>ประชุมออนไลน์ผ่าน Zoom เพื่อรับฟังวิธีการใช้โครงการผ่อนเงินสดประกันภัยรถยนต์ People Fin ภายในงานจะมีการแนะนำรางวัลจาก People Fin ด้วย</p>
+  <p class="note">ขอความร่วมมือตัวแทนและนายหน้าเข้าร่วมรับฟัง เพื่อนำโครงการไปขยายงานและเพิ่มเบี้ยให้ได้มากที่สุด</p>
+</header>
+<div class='tabs'><button class='tab on' id='t1' type='button'>📝 ลงทะเบียน</button></div>
+<div id='pReg'>
+
+<section class="card">
+  <h2>ตารางการประชุม</h2><p><button class='btn alt' id='svs' type='button'>💾 บันทึกตารางเป็นรูปภาพ</button> <span class='mut' id='svsm'></span></p>
+  <div class="tw"><table><thead><tr><th>วันที่</th><th>เวลา</th><th>ภาค / สาขา</th></tr></thead><tbody id="sched"></tbody></table></div>
+</section>
+
+<section class="card">
+  <h2>สาขาที่สังกัดอยู่ในภาคไหน</h2>
+  <p class='tapnote'>👆 กดที่ชื่อสาขาของคุณได้เลย ระบบจะเลือกในแบบฟอร์มให้ทันที</p>
+  <div id='regions'></div>
+</section>
+
+<section class="card" id="formCard">
+  <div class='fh'><h2>แบบฟอร์มลงทะเบียน</h2><button type='button' class='clr' id='clr'>ล้างตัวกรองทั้งหมด</button></div>
+  <form id="f" novalidate onsubmit="return false">
+    <label for="reg">ภาคที่สังกัด</label>
+    <select id="reg"></select>
+    <div id="brWrap">
+      <label for="br">สาขาที่สังกัด</label>
+      <select id="br"></select>
+      <input id="brt" class="hide" placeholder="พิมพ์ชื่อสาขาของคุณ" autocomplete="off">
+    </div>
+    <div class="mine hide" id="mine"></div>
+    <div class="row">
+      <div><label for="nick">ชื่อเล่น</label><input id="nick" autocomplete="nickname"></div>
+      <div><label for="fn">ชื่อ</label><input id="fn" autocomplete="given-name"></div>
+      <div><label for="ln">นามสกุล</label><input id="ln" autocomplete="family-name"></div>
+    </div>
+    <label for="ph">เบอร์โทรศัพท์</label>
+    <input id="ph" type="tel" inputmode="tel" placeholder="0812345678" autocomplete="tel">
+    <p class="mut" style="margin-top:6px">ใช้ติดต่อกรณีได้รับรางวัลจาก People Fin</p>
+    <div class="err" id="err"></div>
+    <button class='btn' id='go' type='button'>ส่งลงทะเบียน</button><p class='mut' style='margin-top:10px'>กดส่งแล้วจะได้รับลิงก์ Zoom และรหัสผ่านของรอบประชุมคุณทันที</p>
+  </form>
+</section>
+
+<section class="card hide" id="ok"></section>
+
+</div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DT={11:'ศุกร์ 11 ธ.ค.',14:'จันทร์ 14 ธ.ค.',15:'อังคาร 15 ธ.ค.',17:'พฤหัสฯ 17 ธ.ค.',18:'ศุกร์ 18 ธ.ค.'};
+const M='10:00–11:00',A='14:00–15:00';
+const R=[
+{id:'bkk',n:'ภาคกรุงเทพและปริมณฑล',b:['นนทบุรี','บางกะปิ','พระราม 2','ศูนย์ราชการ'],s:[11,M]},
+{id:'ctw',n:'ภาคกลางและตะวันตก',b:[],s:[11,A]},
+{id:'s1',n:'ภาคใต้ 1',b:[],s:[14,M]},
+{id:'s2',n:'ภาคใต้ 2',b:[],s:[14,A]},
+{id:'ne1',n:'ภาคตะวันออกเฉียงเหนือ 1',b:['มุกดาหาร','อุดรธานี','อุบลราชธานี'],s:[15,M]},
+{id:'ne2',n:'ภาคตะวันออกเฉียงเหนือ 2',b:['ขอนแก่น','นครราชสีมา','ร้อยเอ็ด'],s:[15,A]},
+{id:'n1',n:'ภาคเหนือ 1',b:['เชียงราย','เชียงใหม่','ลำปาง'],s:[17,M]},
+{id:'e',n:'ภาคตะวันออก',b:[],s:[17,A]},
+{id:'n2',n:'ภาคเหนือ 2',b:['เพชรบูรณ์','พิษณุโลก','นครสวรรค์'],bs:{'เพชรบูรณ์':[18,'10:00–11:00'],'พิษณุโลก':[18,'13:00–14:00'],'นครสวรรค์':[18,'15:00–16:00']}}
+];
+const DN={1:'ฝ่ายกิจการสาขา 1',2:'ฝ่ายกิจการสาขา 2'};
+const NB={ctw:['นครปฐม','พระนครศรีอยุธยา','แพรกษา','สมุทรปราการ'],e:['ฉะเชิงเทรา','ชลบุรี','ระยอง','สระบุรี'],s1:['ชุมพร','เพชรบุรี','สุราษฎร์ธานี'],s2:['ตรัง','นครศรีธรรมราช','ภูเก็ต','หาดใหญ่']};
+R.forEach(r=>{if(NB[r.id])r.b=NB[r.id];r.d=NB[r.id]?2:1});
+const ORD={1:[['bkk','n1','n2'],['ne1','ne2']],2:[['ctw','e'],['s1','s2']]};
+const ses=(r,br)=>r.bs?(br&&r.bs[br]?[[br].concat(r.bs[br])]:Object.keys(r.bs).map(k=>[k].concat(r.bs[k]))):[[''].concat(r.s)];
+const fmt=x=>DT[x[1]]+' เวลา '+x[2]+' น.';
+const byId=id=>R.find(r=>r.id===id);
+let Z={}, submitted=null;
+const endpoint='https://script.google.com/macros/s/AKfycbzu3nWNDeGRh8aZBDRWrKscgrT5L5q5t9675Ld2d_iVM9DFmzofG-Wu6FRE5JqnnwuT/exec';
+async function sendRegistration(receipt,record){
+  const response=await fetch(endpoint,{
+    method:'POST',
+    credentials:'omit',
+    headers:{'Content-Type':'text/plain;charset=UTF-8'},
+    body:JSON.stringify({receipt,record}),
+    signal:AbortSignal.timeout(25000)
+  });
+  if(!response.ok) throw new Error('ระบบตอบกลับผิดปกติ');
+  const result=await response.json();
+  if(!result.ok) throw new Error(result.error || 'ระบบบันทึกข้อมูลไม่ได้');
+  return result;
+}
+const receipt=crypto.randomUUID();
+const DLD={save({filename,data}){
+  const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));
+  const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}};
+
+/* static parts */
+$('#sched').innerHTML=R.map(r=>ses(r).map(x=>`<tr data-r="${r.id}" data-b="${esc(x[0])}"><td>${DT[x[1]]}</td><td>${x[2]} น.</td><td>${esc(r.n)}${x[0]?' · สาขา'+esc(x[0]):''}</td></tr>`).join('')).join('');
+$('#regions').innerHTML=[1,2].map(d=>`<h3 class='dh'>${DN[d]}</h3>`+ORD[d].map(row=>`<div class='rrow' style='grid-template-columns:repeat(${row.length},1fr)'>`+row.map(id=>{const r=R.find(x=>x.id===id);return `<div class='rg'><b>${esc(r.n)}</b>${r.b.map(b=>`<button type='button' class='chip' data-r='${r.id}' data-b='${esc(b)}'>สาขา${esc(b)}</button>`).join('')}</div>`}).join('')+'</div>').join('')).join('');
+$('#reg').innerHTML='<option value="">— เลือกภาค —</option>'+[1,2].map(d=>`<optgroup label='${DN[d]}'>`+[].concat(...ORD[d]).map(id=>R.find(r=>r.id===id)).map(r=>`<option value='${r.id}'>${esc(r.n)}</option>`).join('')+'</optgroup>').join('');
+
+function onReg(){
+  const r=byId($('#reg').value);
+  const br=$('#br'),bt=$('#brt');
+  if(r&&r.b.length){br.classList.remove('hide');bt.classList.add('hide');br.innerHTML='<option value="">— เลือกสาขา —</option>'+r.b.map(b=>`<option value="${esc(b)}">สาขา${esc(b)}</option>`).join('')}
+  else if(r){br.classList.add('hide');bt.classList.remove('hide')}
+  else{br.classList.remove('hide');bt.classList.add('hide');br.innerHTML='<option value="">เลือกภาคก่อน</option>'}
+  showMine();
+}
+function curBranch(){const r=byId($('#reg').value);return r&&r.b.length?$('#br').value:$('#brt').value.trim()}
+function showMine(){
+  const r=byId($('#reg').value),m=$('#mine');
+  document.querySelectorAll('#sched tr').forEach(t=>t.classList.remove('hl'));
+  if(!r){m.classList.add('hide');return}
+  const br=r.b.length?$('#br').value:'';
+  const s=ses(r,br);
+  m.classList.remove('hide');
+  m.innerHTML='<small>'+DN[r.d]+'</small><br>รอบประชุมของคุณ<br>'+s.map(x=>(x[0]?'สาขา'+esc(x[0])+': ':'')+fmt(x)).join('<br>');
+  document.querySelectorAll('#sched tr').forEach(t=>{if(t.dataset.r===r.id&&(!br||!t.dataset.b||t.dataset.b===br))t.classList.add('hl')});
+}
+$('#reg').addEventListener('change',onReg);
+$('#br').addEventListener('change',showMine);
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(!c)return;
+  $('#reg').value=c.dataset.r;onReg();$('#br').value=c.dataset.b;showMine();
+  $('#formCard').scrollIntoView({behavior:'smooth'});
+});
+onReg();
+document.addEventListener('click',e=>{const b=e.target.closest('.pwtog');if(!b)return;const on=b.dataset.on==='1';b.dataset.on=on?'0':'1';b.textContent=on?'🔒 กดเพื่อดูรหัสผ่าน':'รหัสผ่าน: '+b.dataset.p+' (กดเพื่อซ่อน)'});
+
+/* zoom card */
+async function copyZ(b){
+  const t=b.dataset.t;
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+  if(!ok){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}
+  b.textContent=ok?'✓ คัดลอกแล้ว':'คัดลอกไม่ได้ ให้กดค้างที่ลิงก์แทน';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.zcp');if(b)copyZ(b)});
+function zoomHtml(rec){
+  const z=zfor(rec),ok=typeof z.link==='string'&&z.link.indexOf('https://')===0;
+  return ok?`<a class='btn' href='${esc(z.link)}' target='_blank' rel='noopener'>เข้าร่วมประชุม Zoom</a> <button type='button' class='btn alt zcp' data-t='${esc('ลิงก์ประชุม Zoom: '+z.link+(z.pass?String.fromCharCode(10)+'รหัสผ่าน: '+z.pass:''))}'>📋 คัดลอกลิงก์ + รหัสผ่าน</button>${z.pass?`<button type='button' class='pw pwtog' data-p='${esc(z.pass)}'>🔒 กดเพื่อดูรหัสผ่าน</button>`:''}`:`<p class='note'>⏳ ผู้จัดกำลังขอลิงก์ Zoom จากฝ่าย IT ลิงก์จะแสดงในหน้านี้เมื่อพร้อม กลับมาเปิดหน้านี้อีกครั้งได้</p>`;
+}
+function zfor(){return {link:Z.link||'',pass:Z.pass||''}}
+/* submit */
+async function drawCard(title,rows){
+  try{await document.fonts.load('700 28px Sarabun');await document.fonts.load('400 24px Sarabun')}catch(e){}
+  const W=1000,P=44,LH=44,H=150+rows.length*LH+30,F='Sarabun,Tahoma,sans-serif';
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  x.fillStyle='#bfeee8';x.fillRect(0,0,W,120);
+  x.fillStyle='#0b3438';x.font='700 38px '+F;x.fillText('People Fin',P,58);
+  x.font='600 28px '+F;x.fillText(title,P,100);
+  rows.forEach((r,i)=>{x.fillStyle=r[1]?'#0b6e72':'#0b3438';x.font=(r[1]?'700 ':'400 ')+'26px '+F;x.fillText(r[0],P,176+i*LH)});
+  return c;
+}
+async function savePng(c,name,m,show){
+  if(!DLD){m.innerHTML=show?'<br>กดค้างที่รูปเพื่อบันทึก<br><img alt="ตาราง" style="max-width:100%" src="'+c.toDataURL('image/png')+'">':'กดค้างที่รูปด้านบนเพื่อบันทึก';return}
+  try{const b=await new Promise(r=>c.toBlob(r,'image/png'));await DLD.save({filename:name,data:b});m.textContent='บันทึกแล้ว'}catch(e){m.textContent=(e&&e.code==='declined')?'ยกเลิกการบันทึก':'บันทึกไม่สำเร็จ'}
+}
+$('#svs').onclick=async()=>{const rows=[];R.forEach(r=>ses(r).forEach(x=>rows.push([DT[x[1]]+'  '+x[2]+' น.  ·  '+r.n+(x[0]?' · สาขา'+x[0]:''),0])));savePng(await drawCard('ตารางการประชุม ธันวาคม 2026',rows),'peoplefin-schedule.png',$('#svsm'),true)};
+$('#clr').onclick=()=>{$('#reg').value='';onReg();['#brt','#nick','#fn','#ln','#ph'].forEach(s=>{$(s).value=''});$('#err').textContent=''};
+async function makeShot(rec){
+  const rows=[[rec.dept+' · '+rec.region,1],['สาขา'+rec.branch,0],[rec.first+' '+rec.last+' ('+rec.nick+')',0],['โทร '+rec.phone,0],['',0],['รอบประชุมของคุณ',1]].concat(rec.session.split(String.fromCharCode(10)).map(s=>[s,0]));
+  const c=await drawCard('ลงทะเบียนเข้าร่วมประชุมสำเร็จ',rows);
+  $('#shot').innerHTML=`<img alt='ใบลงทะเบียน' src='${c.toDataURL('image/png')}' style='max-width:100%;border:1px solid var(--line);border-radius:12px;margin-top:12px'>`;
+  $('#sv').onclick=()=>savePng(c,'peoplefin-registration.png',$('#svm'),false);
+}
+function showOk(rec,saved){
+  submitted=rec;
+  $('#formCard').classList.add('hide');
+  const o=$('#ok');o.classList.remove('hide');
+  const txt=`ลงทะเบียนประชุม People Fin (${rec.dept})\n${rec.region} สาขา${rec.branch}\n${rec.first} ${rec.last} (${rec.nick})\nโทร ${rec.phone}\nรอบ: ${rec.session}`;
+  o.innerHTML=saved?`<div class='chk'>✓</div><h2 style='text-align:center'>ลงทะเบียนสำเร็จ</h2><p>${esc(rec.first)} ${esc(rec.last)} (${esc(rec.nick)}) · ${esc(rec.dept)} · ${esc(rec.region)} สาขา${esc(rec.branch)}</p><div class="mine">${esc(rec.session).replace(/\n/g,'<br>')}</div><h3 class='dh'>ลิงก์เข้าประชุม Zoom</h3><div class='zbox' id='zb'>${zoomHtml(rec)}</div><div id='shot'></div><p style='margin-top:12px'><button class='btn' type='button' id='sv'>💾 บันทึกเป็นรูปภาพ</button> <button class='btn alt' type='button' id='ed'>แก้ไขข้อมูล</button> <span class='mut' id='svm'></span></p>`
+  :`<h2>ระบบบันทึกอัตโนมัติยังใช้ไม่ได้สำหรับคุณ</h2><p>กรุณาคัดลอกข้อความนี้ส่งให้ผู้จัด</p><textarea rows="6" readonly onclick="this.select()">${esc(txt)}</textarea><p style="margin-top:12px"><button class="btn alt" type="button" id="ed">กลับไปแก้ไข</button></p>`;
+  $('#ed').onclick=()=>{o.classList.add('hide');$('#formCard').classList.remove('hide')};
+  if(saved)makeShot(rec);
+}
+$('#go').onclick=async()=>{
+  const r=byId($('#reg').value),e=$('#err');e.textContent='';
+  const nick=$('#nick').value.trim(),first=$('#fn').value.trim(),last=$('#ln').value.trim(),br=r?curBranch():'';
+  const ph=$('#ph').value.replace(/[\s-]/g,'');
+  if(!r)return e.textContent='กรุณาเลือกภาค';
+  if(!br)return e.textContent='กรุณาเลือกหรือพิมพ์สาขาที่สังกัด';
+  if(!nick||!first||!last)return e.textContent='กรุณากรอกชื่อเล่น ชื่อ และนามสกุล';
+  if(!/^0\d{8,9}$/.test(ph))return e.textContent='เบอร์โทรไม่ถูกต้อง (ตัวอย่าง 0812345678)';
+  const s=ses(r,br).map(x=>fmt(x)).join('\n');
+  const rec={regionId:r.id,dept:DN[r.d],region:r.n,branch:br,nick,first,last,phone:ph,session:s,at:Date.now()};
+  $('#go').disabled=true;
+  try{
+    const result=await sendRegistration(receipt,rec);
+    Z=result.zoom;showOk(rec,true);
+  }catch(error){e.textContent='บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง · '+error.message}
+  finally{$('#go').disabled=false}
+};
+
+</script></body></html>
