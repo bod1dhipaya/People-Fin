@@ -139,7 +139,7 @@ button.pw{border:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
 
 <section class="card">
   <h2>สาขาที่สังกัดอยู่ในภาคไหน</h2>
-  <p class='tapnote'>👆 กดที่ชื่อสาขาของคุณ เพื่อลงทะเบียนและรับลิงก์ Zoom ได้ทันที</p>
+  <p class='tapnote'>👆 กดที่ชื่อสาขาของคุณ เพื่อดูรอบประชุม ลิงก์ Zoom และลงทะเบียน</p>
   <div id='regions'></div>
 </section>
 
@@ -165,7 +165,7 @@ button.pw{border:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
     <input id="ph" type="tel" inputmode="tel" placeholder="0812345678" autocomplete="tel">
     <p class="mut" style="margin-top:6px">ใช้ติดต่อกรณีได้รับรางวัลจาก People Fin</p>
     <div class="err" id="err"></div>
-    <button class='btn' id='go' type='button'>ส่งลงทะเบียน</button><p class='mut' style='margin-top:10px'>กดส่งแล้วจะได้รับลิงก์ Zoom และรหัสผ่านของรอบประชุมคุณทันที</p>
+    <button class='btn' id='go' type='button'>ส่งลงทะเบียน</button><p class='mut' style='margin-top:10px'>ลิงก์ Zoom, Meeting ID และ Passcode อยู่ในกล่องรอบประชุมของคุณด้านบน</p>
   </form>
 </section>
 
@@ -193,6 +193,33 @@ button.pw{border:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DT={11:'ศุกร์ 11 ธ.ค.',14:'จันทร์ 14 ธ.ค.',15:'อังคาร 15 ธ.ค.',17:'พฤหัสฯ 17 ธ.ค.',18:'ศุกร์ 18 ธ.ค.'};
+const ZOOM_BY_DAY = {
+  "11": {
+    "link": "https://zoom.us/j/96829944434?pwd=MHnNBfSmj6nSYCDHjOITQaaUvybLOm.1",
+    "meetingId": "968 2994 4434",
+    "passcode": "345478"
+  },
+  "14": {
+    "link": "https://zoom.us/j/92680921692?pwd=dXbA2dHOySI9Ef3sKHJjFzDDUhZvOf.1",
+    "meetingId": "926 8092 1692",
+    "passcode": "499141"
+  },
+  "15": {
+    "link": "https://zoom.us/j/91463417201?pwd=hnmSJob8EtwrgWDRVn0LDKLJ1czLr2.1",
+    "meetingId": "914 6341 7201",
+    "passcode": "898504"
+  },
+  "17": {
+    "link": "https://zoom.us/j/99188938257?pwd=cvUN7pr2pZ1qovQCcty5SeGx3Uza9R.1",
+    "meetingId": "991 8893 8257",
+    "passcode": "984354"
+  },
+  "18": {
+    "link": "https://zoom.us/j/99349048885?pwd=Nnp9C4O7IibXhMb47v16sdJX3TuTnO.1",
+    "meetingId": "993 4904 8885",
+    "passcode": "141987"
+  }
+};
 const M='10:00–11:00',A='14:00–15:00';
 const R=[
 {id:'bkk',n:'ภาคกรุงเทพและปริมณฑล',b:['นนทบุรี','บางกะปิ','พระราม 2','ศูนย์ราชการ'],s:[11,M]},
@@ -260,7 +287,7 @@ function showMine(registration,zoom){
   const br=registration?.branch||curBranch();
   const s=ses(r,br);
   m.classList.remove('hide');
-  m.innerHTML='<small>'+DN[r.d]+'</small><br>รอบประชุมของคุณ<br>'+s.map(x=>(x[0]?'สาขา'+esc(x[0])+': ':'')+fmt(x)).join('<br>')+zoomHtml(zoom);
+  m.innerHTML='<small>'+DN[r.d]+'</small><br>รอบประชุมของคุณ<br>'+s.map(x=>(x[0]?'สาขา'+esc(x[0])+': ':'')+fmt(x)).join('<br>')+zoomHtml(ZOOM_BY_DAY[s[0]?.[1]] ?? zoom);
   document.querySelectorAll('#sched tr').forEach(t=>{if(t.dataset.r===r.id&&(!br||!t.dataset.b||t.dataset.b===br))t.classList.add('hl')});
 }
 $('#reg').addEventListener('change',onReg);
