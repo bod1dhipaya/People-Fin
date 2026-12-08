@@ -93,7 +93,11 @@ button.pw{border:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
 .bar{height:10px}
 .bar u{background:#5cc7bc}
 .bb{display:inline-block;background:var(--soft);border-radius:99px;padding:2px 10px;margin:0 6px 4px 0;font-size:14px}
-.zbox .btn,.zbox .pw{margin:8px 8px 0 0}
+.zoom-info{margin:10px 0 0;border-top:1px solid var(--line);padding-top:6px}
+.zoom-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;padding:3px 0}
+.zoom-row dt{font-weight:700}.zoom-row dd{margin:0}
+.zoom-row a,.zoom-copy{color:var(--pt)}
+.zoom-copy{background:var(--card);border:1px solid var(--line);border-radius:6px;font:inherit;cursor:pointer;margin-left:5px;padding:2px 6px}
 .lgrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
 .lgrow span{background:#fff;border-radius:12px;padding:6px 10px;display:flex;align-items:center}
 .lgrow img{height:44px;width:auto;display:block}
@@ -135,12 +139,15 @@ button.pw{border:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
 
 <section class="card">
   <h2>สาขาที่สังกัดอยู่ในภาคไหน</h2>
-  <p class='tapnote'>👆 กดที่ชื่อสาขาของคุณได้เลย ระบบจะเลือกในแบบฟอร์มให้ทันที</p>
+  <p class='tapnote'>👆 กดที่ชื่อสาขาของคุณ เพื่อลงทะเบียนและรับลิงก์ Zoom ได้ทันที</p>
   <div id='regions'></div>
 </section>
 
+<section class="mine hide" id="mine" aria-label="รอบประชุมของคุณ"></section>
+
 <section class="card" id="formCard">
   <div class='fh'><h2>แบบฟอร์มลงทะเบียน</h2><button type='button' class='clr' id='clr'>ล้างตัวกรองทั้งหมด</button></div>
+  <p class="mut">ปิดฟอร์มลงทะเบียน วันที่ 9 ธันวาคม เวลา 12:00 น.</p>
   <form id="f" novalidate onsubmit="return false">
     <label for="reg">ภาคที่สังกัด</label>
     <select id="reg"></select>
@@ -149,7 +156,6 @@ button.pw{border:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
       <select id="br"></select>
       <input id="brt" class="hide" placeholder="พิมพ์ชื่อสาขาของคุณ" autocomplete="off">
     </div>
-    <div class="mine hide" id="mine"></div>
     <div class="row">
       <div><label for="nick">ชื่อเล่น</label><input id="nick" autocomplete="nickname"></div>
       <div><label for="fn">ชื่อ (ไม่ต้องใส่คำนำหน้า)</label><input id="fn" autocomplete="given-name"></div>
@@ -206,7 +212,7 @@ const ORD={1:[['bkk','n1','n2'],['ne1','ne2']],2:[['ctw','e'],['s1','s2']]};
 const ses=(r,br)=>r.bs?(br&&r.bs[br]?[[br].concat(r.bs[br])]:Object.keys(r.bs).map(k=>[k].concat(r.bs[k]))):[[''].concat(r.s)];
 const fmt=x=>DT[x[1]]+' เวลา '+x[2]+' น.';
 const byId=id=>R.find(r=>r.id===id);
-let summaryToken='', registrationZoom={}, submitted=null, summaryLoading=false;
+let summaryToken='', submitted=null, summaryLoading=false;
 const endpoint='https://script.google.com/macros/s/AKfycbzu3nWNDeGRh8aZBDRWrKscgrT5L5q5t9675Ld2d_iVM9DFmzofG-Wu6FRE5JqnnwuT/exec';
 async function request(payload){
   const response=await fetch(endpoint,{
@@ -247,38 +253,52 @@ function onReg(){
   showMine();
 }
 function curBranch(){const r=byId($('#reg').value);return r&&r.b.length?$('#br').value:$('#brt').value.trim()}
-function showMine(){
-  const r=byId($('#reg').value),m=$('#mine');
+function showMine(registration,zoom){
+  const r=byId(registration?.regionId||$('#reg').value),m=$('#mine');
   document.querySelectorAll('#sched tr').forEach(t=>t.classList.remove('hl'));
   if(!r){m.classList.add('hide');return}
-  const br=r.b.length?$('#br').value:'';
+  const br=registration?.branch||curBranch();
   const s=ses(r,br);
   m.classList.remove('hide');
-  m.innerHTML='<small>'+DN[r.d]+'</small><br>รอบประชุมของคุณ<br>'+s.map(x=>(x[0]?'สาขา'+esc(x[0])+': ':'')+fmt(x)).join('<br>');
+  m.innerHTML='<small>'+DN[r.d]+'</small><br>รอบประชุมของคุณ<br>'+s.map(x=>(x[0]?'สาขา'+esc(x[0])+': ':'')+fmt(x)).join('<br>')+zoomHtml(zoom,Boolean(registration));
   document.querySelectorAll('#sched tr').forEach(t=>{if(t.dataset.r===r.id&&(!br||!t.dataset.b||t.dataset.b===br))t.classList.add('hl')});
 }
 $('#reg').addEventListener('change',onReg);
-$('#br').addEventListener('change',showMine);
+$('#br').addEventListener('change',()=>showMine());
 document.addEventListener('click',e=>{
   const c=e.target.closest('.chip');if(!c)return;
+  if(!$('#ok').classList.contains('hide'))$('#ed').click();
   $('#reg').value=c.dataset.r;onReg();$('#br').value=c.dataset.b;showMine();
-  $('#formCard').scrollIntoView({behavior:'smooth'});
+  $('#mine').scrollIntoView({behavior:'smooth',block:'start'});
 });
 onReg();
-document.addEventListener('click',e=>{const b=e.target.closest('.pwtog');if(!b)return;const on=b.dataset.on==='1';b.dataset.on=on?'0':'1';b.textContent=on?'🔒 กดเพื่อดูรหัสผ่าน':'รหัสผ่าน: '+b.dataset.p+' (กดเพื่อซ่อน)'});
-
 /* zoom card */
-async function copyZ(b){
-  const t=b.dataset.t;
-  let ok=false;
-  try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
-  if(!ok){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}
-  b.textContent=ok?'✓ คัดลอกแล้ว':'คัดลอกไม่ได้ ให้กดค้างที่ลิงก์แทน';
+async function copyZ(button){
+  const value=button.dataset.t;
+  let copied=false;
+  try{await navigator.clipboard.writeText(value);copied=true}catch(error){}
+  if(!copied){
+    const input=document.createElement('textarea');
+    input.value=value;document.body.appendChild(input);input.select();
+    try{copied=document.execCommand('copy')}catch(error){}
+    input.remove();button.focus();
+  }
+  const status=button.closest('#mine').querySelector('[role=status]');
+  status.textContent=copied?'คัดลอก'+button.dataset.label+'แล้ว':'คัดลอกไม่ได้ กรุณาเลือกข้อความแล้วคัดลอก';
 }
-document.addEventListener('click',e=>{const b=e.target.closest('.zcp');if(b)copyZ(b)});
-function zoomHtml(rec){
-  const z=registrationZoom,ok=typeof z.link==='string'&&z.link.indexOf('https://')===0;
-  return ok?`<a class='btn' href='${esc(z.link)}' target='_blank' rel='noopener'>เข้าร่วมประชุม Zoom</a> <button type='button' class='btn alt zcp' data-t='${esc('ลิงก์ประชุม Zoom: '+z.link+(z.pass?String.fromCharCode(10)+'รหัสผ่าน: '+z.pass:''))}'>📋 คัดลอกลิงก์ + รหัสผ่าน</button>${z.pass?`<button type='button' class='pw pwtog' data-p='${esc(z.pass)}'>🔒 กดเพื่อดูรหัสผ่าน</button>`:''}`:`<p class='note'>⏳ ลิงก์ Zoom จะแจ้งให้ทราบเร็ว ๆ นี้</p>`;
+document.addEventListener('click',e=>{const button=e.target.closest('.zoom-copy');if(button)copyZ(button)});
+function zoomHtml(zoom={},registered){
+  const info=zoom||{};
+  let url;
+  try{url=new URL(info.link)}catch(error){}
+  const link=url?.protocol==='https:'?url.href:'';
+  const meetingId=info.meetingId||info.id||url?.pathname.match(/\/(?:j|join|wc|s)\/(\d+)(?:\/|$)/)?.[1];
+  const passcode=info.passcode??info.pass;
+  function copyRow(label,value){
+    return "<div class='zoom-row'><dt>"+label+"</dt><dd>"+(value==null||value===''?'—':esc(value)+" <button type='button' class='zoom-copy' aria-label='คัดลอก "+label+"' data-label=' "+label+" ' data-t='"+esc(value)+"'>📋</button>")+"</dd></div>";
+  }
+  const join=link?"<a href='"+esc(link)+"' target='_blank' rel='noopener'>เข้าร่วมประชุม Zoom</a>":(registered?'ลิงก์ Zoom จะแจ้งให้ทราบเร็ว ๆ นี้':'ลงทะเบียนเพื่อรับข้อมูล Zoom');
+  return "<dl class='zoom-info'><div class='zoom-row'><dt>ลิงก์ Zoom Meeting</dt><dd>"+join+"</dd></div>"+copyRow('Meeting ID',meetingId)+copyRow('Passcode',passcode)+"</dl><p class='mut' role='status'></p>";
 }
 /* submit */
 async function drawCard(title,rows){
@@ -304,14 +324,15 @@ async function makeShot(rec){
   $('#shot').innerHTML=`<img alt='ใบลงทะเบียน' src='${c.toDataURL('image/png')}' style='max-width:100%;border:1px solid var(--line);border-radius:12px;margin-top:12px'>`;
   $('#sv').onclick=()=>savePng(c,'peoplefin-registration.png',$('#svm'),false);
 }
-function showOk(rec,saved){
+function showOk(rec,saved,zoom){
   submitted=rec;
+  if(saved)showMine(rec,zoom);
   $('#formCard').classList.add('hide');
   const o=$('#ok');o.classList.remove('hide');
   const txt=`ลงทะเบียนประชุม People Fin (${rec.dept})\n${rec.region} สาขา${rec.branch}\n${rec.first} ${rec.last} (${rec.nick})\nโทร ${rec.phone}\nรอบ: ${rec.session}`;
-  o.innerHTML=saved?`<div class='chk'>✓</div><h2 style='text-align:center'>ลงทะเบียนสำเร็จ</h2><p>${esc(rec.first)} ${esc(rec.last)} (${esc(rec.nick)}) · ${esc(rec.dept)} · ${esc(rec.region)} สาขา${esc(rec.branch)}</p><div class="mine">${esc(rec.session).replace(/\n/g,'<br>')}</div><h3 class='dh'>ลิงก์เข้าประชุม Zoom</h3><div class='zbox' id='zb'>${zoomHtml(rec)}</div><div id='shot'></div><p style='margin-top:12px'><button class='btn' type='button' id='sv'>💾 บันทึกเป็นรูปภาพ</button> <button class='btn alt' type='button' id='ed'>แก้ไขข้อมูล</button> <span class='mut' id='svm'></span></p>`
+  o.innerHTML=saved?`<div class='chk'>✓</div><h2 style='text-align:center'>ลงทะเบียนสำเร็จ</h2><p>${esc(rec.first)} ${esc(rec.last)} (${esc(rec.nick)}) · ${esc(rec.dept)} · ${esc(rec.region)} สาขา${esc(rec.branch)}</p><div id='shot'></div><p style='margin-top:12px'><button class='btn' type='button' id='sv'>💾 บันทึกเป็นรูปภาพ</button> <button class='btn alt' type='button' id='ed'>แก้ไขข้อมูล</button> <span class='mut' id='svm'></span></p>`
   :`<h2>ระบบบันทึกอัตโนมัติยังใช้ไม่ได้สำหรับคุณ</h2><p>กรุณาคัดลอกข้อความนี้ส่งให้ผู้จัด</p><textarea rows="6" readonly onclick="this.select()">${esc(txt)}</textarea><p style="margin-top:12px"><button class="btn alt" type="button" id="ed">กลับไปแก้ไข</button></p>`;
-  $('#ed').onclick=()=>{o.classList.add('hide');$('#formCard').classList.remove('hide')};
+  $('#ed').onclick=()=>{o.classList.add('hide');$('#formCard').classList.remove('hide');showMine()};
   if(saved)makeShot(rec);
 }
 $('#go').onclick=async()=>{
@@ -327,7 +348,8 @@ $('#go').onclick=async()=>{
   $('#go').disabled=true;
   try{
     const result=await call('register',receipt,rec);
-    registrationZoom=result.zoom;showOk(rec,true);
+    showOk(rec,true,result.zoom);
+    $('#mine').scrollIntoView({behavior:'smooth',block:'start'});
   }catch(error){e.textContent='บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง · '+error.message}
   finally{$('#go').disabled=false}
 };
