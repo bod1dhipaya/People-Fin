@@ -31,6 +31,8 @@ p{margin:0 0 8px}
 .btn:disabled{opacity:.6}
 .pw{display:inline-block;background:var(--soft);padding:2px 10px;border-radius:8px;font-weight:700;margin-left:6px}
 .tw{overflow-x:auto}
+#attendeeScroll{overflow-y:auto;scrollbar-gutter:stable}
+#attendeeScroll thead th{position:sticky;top:0;z-index:1;background:var(--card)}
 table{border-collapse:collapse;width:100%;font-size:14.5px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mut);font-weight:600}
@@ -183,8 +185,8 @@ button.pw{border:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
 <p class='mut summary-status' id='xlm' role='status'></p>
 <p class='mut summary-status' id='pngm' role='status'></p><div class='dgrid' id='rcards'></div></div>
 <section class='card hide' id='adm'>
-  <h2>รายชื่อผู้ลงทะเบียน (เห็นเฉพาะผู้จัด)</h2>
-  <div class="tw"><table><thead><tr><th>ชื่อ</th><th>สาขา</th><th>เบอร์</th></tr></thead><tbody id='list'></tbody></table></div>
+  <h2 id='attendeeHeading'>รายชื่อผู้ลงทะเบียน (เห็นเฉพาะผู้จัด)</h2>
+  <div class="tw" id='attendeeScroll' role='region' aria-labelledby='attendeeHeading' tabindex='0'><table><thead><tr><th>ชื่อ</th><th>สาขา</th><th>เบอร์</th></tr></thead><tbody id='list'></tbody></table></div>
 </section>
 </div>
 </main>
@@ -502,9 +504,26 @@ $('#xl').onclick=async()=>{
   }catch(err){m.textContent='ดาวน์โหลดไม่สำเร็จ · '+err.message}
 
 };
+const attendeeScroll=$('#attendeeScroll');
+const visibleAttendees=10;
+const attendeeResize=new ResizeObserver(()=>{
+  const table=attendeeScroll.querySelector('table');
+  const lastVisible=table.tBodies[0].rows[visibleAttendees-1];
+  if(!lastVisible||table.tBodies[0].rows.length<=visibleAttendees)return;
+  const height=lastVisible.getBoundingClientRect().bottom-table.getBoundingClientRect().top;
+  if(height>0)attendeeScroll.style.maxHeight=height+'px';
+});
 function renderList(rows){regs=rows.slice();
   rows.sort((a,b)=>(a.regionId>b.regionId?1:-1));
   $('#list').innerHTML=rows.map(d=>`<tr><td>${esc(d.first)} ${esc(d.last)} (${esc(d.nick)})</td><td>${esc(d.region)}<br>สาขา${esc(d.branch)}</td><td>${esc(d.phone)}</td></tr>`).join('')||'<tr><td colspan="3" class="mut">ยังไม่มีผู้ลงทะเบียน</td></tr>';
+  attendeeResize.disconnect();
+  if(rows.length<=visibleAttendees){
+    attendeeScroll.style.removeProperty('max-height');
+    return;
+  }
+  const table=attendeeScroll.querySelector('table');
+  attendeeResize.observe(table.tHead);
+  for(const row of Array.from(table.tBodies[0].rows).slice(0,visibleAttendees))attendeeResize.observe(row);
 }
 
 async function refresh(){
