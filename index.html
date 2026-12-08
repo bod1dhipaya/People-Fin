@@ -260,7 +260,7 @@ function showMine(registration,zoom){
   const br=registration?.branch||curBranch();
   const s=ses(r,br);
   m.classList.remove('hide');
-  m.innerHTML='<small>'+DN[r.d]+'</small><br>รอบประชุมของคุณ<br>'+s.map(x=>(x[0]?'สาขา'+esc(x[0])+': ':'')+fmt(x)).join('<br>')+zoomHtml(zoom,Boolean(registration));
+  m.innerHTML='<small>'+DN[r.d]+'</small><br>รอบประชุมของคุณ<br>'+s.map(x=>(x[0]?'สาขา'+esc(x[0])+': ':'')+fmt(x)).join('<br>')+zoomHtml(zoom);
   document.querySelectorAll('#sched tr').forEach(t=>{if(t.dataset.r===r.id&&(!br||!t.dataset.b||t.dataset.b===br))t.classList.add('hl')});
 }
 $('#reg').addEventListener('change',onReg);
@@ -287,7 +287,8 @@ async function copyZ(button){
   status.textContent=copied?'คัดลอก'+button.dataset.label+'แล้ว':'คัดลอกไม่ได้ กรุณาเลือกข้อความแล้วคัดลอก';
 }
 document.addEventListener('click',e=>{const button=e.target.closest('.zoom-copy');if(button)copyZ(button)});
-function zoomHtml(zoom={},registered){
+function zoomHtml(zoom={}){
+  const pending='จะแจ้งให้ทราบเร็ว ๆ นี้';
   const info=zoom||{};
   let url;
   try{url=new URL(info.link)}catch(error){}
@@ -295,10 +296,10 @@ function zoomHtml(zoom={},registered){
   const meetingId=info.meetingId||info.id||url?.pathname.match(/\/(?:j|join|wc|s)\/(\d+)(?:\/|$)/)?.[1];
   const passcode=info.passcode??info.pass;
   function copyRow(label,value){
-    return "<div class='zoom-row'><dt>"+label+"</dt><dd>"+(value==null||value===''?'—':esc(value)+" <button type='button' class='zoom-copy' aria-label='คัดลอก "+label+"' data-label=' "+label+" ' data-t='"+esc(value)+"'>📋</button>")+"</dd></div>";
+    return "<div class='zoom-row'><dt>"+label+" :</dt><dd>"+(value==null||value===''?pending:esc(value)+" <button type='button' class='zoom-copy' aria-label='คัดลอก "+label+"' data-label=' "+label+" ' data-t='"+esc(value)+"'>📋</button>")+"</dd></div>";
   }
-  const join=link?"<a href='"+esc(link)+"' target='_blank' rel='noopener'>เข้าร่วมประชุม Zoom</a>":(registered?'ลิงก์ Zoom จะแจ้งให้ทราบเร็ว ๆ นี้':'ลงทะเบียนเพื่อรับข้อมูล Zoom');
-  return "<dl class='zoom-info'><div class='zoom-row'><dt>ลิงก์ Zoom Meeting</dt><dd>"+join+"</dd></div>"+copyRow('Meeting ID',meetingId)+copyRow('Passcode',passcode)+"</dl><p class='mut' role='status'></p>";
+  const join=link?"<a href='"+esc(link)+"' target='_blank' rel='noopener'>เข้าร่วมประชุม Zoom</a>":pending;
+  return "<dl class='zoom-info'><div class='zoom-row'><dt>ลิงก์ Zoom Meeting :</dt><dd>"+join+"</dd></div>"+copyRow('Meeting ID',meetingId)+copyRow('Passcode',passcode)+"</dl><p class='mut' role='status'></p>";
 }
 /* submit */
 async function drawCard(title,rows){
