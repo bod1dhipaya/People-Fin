@@ -84,6 +84,9 @@ button.pw{border:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
 .chip:hover{background:var(--pri)}
 .tapnote{background:var(--soft);border-radius:10px;padding:10px 12px;font-weight:600;margin-bottom:10px}
 .btn{border:2px solid #6cc9bf}
+#newRegistration{display:block;width:100%;margin-top:12px;background:#b91c1c;border-color:#991b1b;color:#fff;font-size:20px;font-weight:800}
+#newRegistration:hover{background:#991b1b}
+#newRegistration:focus-visible{outline:3px solid #ef4444;outline-offset:3px}
 .btn.alt{border-color:var(--line)}
 .st em{font-style:normal;font-size:28px;display:block}
 .st b{font-size:46px}
@@ -360,10 +363,13 @@ function showOk(rec,saved,zoom){
   $('#formCard').classList.add('hide');
   const o=$('#ok');o.classList.remove('hide');
   const txt=`ลงทะเบียนประชุม People Fin (${rec.dept})\n${rec.region} สาขา${rec.branch}\n${rec.first} ${rec.last} (${rec.nick})\nโทร ${rec.phone}\nรอบ: ${rec.session}`;
-  o.innerHTML=saved?`<div class='chk'>✓</div><h2 style='text-align:center'>ลงทะเบียนสำเร็จ</h2><p>${esc(rec.first)} ${esc(rec.last)} (${esc(rec.nick)}) · ${esc(rec.dept)} · ${esc(rec.region)} สาขา${esc(rec.branch)}</p><div id='shot'></div><p style='margin-top:12px'><button class='btn' type='button' id='sv'>💾 บันทึกเป็นรูปภาพ</button> <button class='btn alt' type='button' id='ed'>แก้ไขข้อมูล</button> <span class='mut' id='svm'></span></p>`
+  o.innerHTML=saved?`<div class='chk'>✓</div><h2 style='text-align:center'>ลงทะเบียนสำเร็จ</h2><p>${esc(rec.first)} ${esc(rec.last)} (${esc(rec.nick)}) · ${esc(rec.dept)} · ${esc(rec.region)} สาขา${esc(rec.branch)}</p><div id='shot'></div><p style='margin-top:12px'><button class='btn' type='button' id='sv'>💾 บันทึกเป็นรูปภาพ</button> <button class='btn alt' type='button' id='ed'>แก้ไขข้อมูล</button> <span class='mut' id='svm'></span></p><button class='btn' type='button' id='newRegistration'>รีเฟรชเพื่อกรอกข้อมูลใหม่</button>`
   :`<h2>ระบบบันทึกอัตโนมัติยังใช้ไม่ได้สำหรับคุณ</h2><p>กรุณาคัดลอกข้อความนี้ส่งให้ผู้จัด</p><textarea rows="6" readonly onclick="this.select()">${esc(txt)}</textarea><p style="margin-top:12px"><button class="btn alt" type="button" id="ed">กลับไปแก้ไข</button></p>`;
   $('#ed').onclick=()=>{o.classList.add('hide');$('#formCard').classList.remove('hide');showMine()};
-  if(saved)makeShot(rec);
+  if(saved){
+    $('#newRegistration').onclick=()=>window.location.reload();
+    makeShot(rec);
+  }
 }
 $('#go').onclick=async()=>{
   const r=byId($('#reg').value),e=$('#err');e.textContent='';
