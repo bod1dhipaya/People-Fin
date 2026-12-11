@@ -161,6 +161,8 @@ button.pw{border:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
       <select id="br"></select>
       <input id="brt" class="hide" placeholder="พิมพ์ชื่อสาขาของคุณ" autocomplete="off">
     </div>
+    <p id='roundClosed' class='note hide' role='status'>ปิดการลงทะเบียนสำหรับรอบของคุณแล้ว</p>
+    <div id='registrationFields'>
     <div class="row">
       <div><label for="nick">ชื่อเล่น</label><input id="nick" autocomplete="nickname"></div>
       <div><label for="fn">ชื่อ (ไม่ต้องใส่คำนำหน้า)</label><input id="fn" autocomplete="given-name"></div>
@@ -171,6 +173,7 @@ button.pw{border:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
     <p class="mut" style="margin-top:6px">ใช้ติดต่อกรณีได้รับรางวัลจาก People Fin</p>
     <div class="err" id="err"></div>
     <button class='btn' id='go' type='button'>ส่งลงทะเบียน</button><p class='mut' style='margin-top:10px'>ลิงก์ Zoom, Meeting ID และ Passcode อยู่ในกล่องรอบประชุมของคุณด้านบน</p>
+    </div>
   </form>
 </section>
 
@@ -242,6 +245,10 @@ const NB={ctw:['นครปฐม','พระนครศรีอยุธย�
 R.forEach(r=>{if(NB[r.id])r.b=NB[r.id];r.d=NB[r.id]?2:1});
 const ORD={1:[['bkk','n1','n2'],['ne1','ne2']],2:[['ctw','e'],['s1','s2']]};
 const ses=(r,br)=>r.bs?(br&&r.bs[br]?[[br].concat(r.bs[br])]:Object.keys(r.bs).map(k=>[k].concat(r.bs[k]))):[[''].concat(r.s)];
+const REGISTRATION_CLOSED = 'ปิดการลงทะเบียนสำหรับรอบของคุณแล้ว';
+function registrationClosed(day, now=Date.now()){
+  return Boolean(day) && now >= Date.UTC(2026, 11, day) - 7 * 60 * 60 * 1000;
+}
 const fmt=x=>DT[x[1]]+' เวลา '+x[2]+' น.';
 const byId=id=>R.find(r=>r.id===id);
 let summaryToken='', submitted=null, summaryLoading=false;
@@ -285,7 +292,18 @@ function onReg(){
   showMine();
 }
 function curBranch(){const r=byId($('#reg').value);return r&&r.b.length?$('#br').value:$('#brt').value.trim()}
+function selectedRoundClosed(){
+  const r=byId($('#reg').value), branch=curBranch();
+  const rounds=r?ses(r,branch):[];
+  return rounds.length>0 && rounds.every(round=>registrationClosed(round[1]));
+}
+function updateRegistrationState(){
+  const closed=selectedRoundClosed();
+  $('#roundClosed').classList.toggle('hide',!closed);
+  $('#registrationFields').classList.toggle('hide',closed);
+}
 function showMine(registration,zoom){
+  updateRegistrationState();
   const r=byId(registration?.regionId||$('#reg').value),m=$('#mine');
   document.querySelectorAll('#sched tr').forEach(t=>t.classList.remove('hl'));
   if(!r){m.classList.add('hide');return}
@@ -375,6 +393,7 @@ $('#go').onclick=async()=>{
   const r=byId($('#reg').value),e=$('#err');e.textContent='';
   const nick=$('#nick').value.trim(),first=$('#fn').value.trim(),last=$('#ln').value.trim(),br=r?curBranch():'';
   const ph=$('#ph').value.replace(/[\s-]/g,'');
+  if(selectedRoundClosed()){updateRegistrationState();return;}
   if(!r)return e.textContent='กรุณาเลือกภาค';
   if(!br)return e.textContent='กรุณาเลือกหรือพิมพ์สาขาที่สังกัด';
   if(!nick||!first||!last)return e.textContent='กรุณากรอกชื่อเล่น ชื่อ และนามสกุล';
@@ -386,7 +405,12 @@ $('#go').onclick=async()=>{
     const result=await call('register',receipt,rec);
     showOk(rec,true,result.zoom);
     $('#mine').scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(error){e.textContent='บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง · '+error.message}
+  }catch(error){
+    if(error.message===REGISTRATION_CLOSED){
+      $('#roundClosed').classList.remove('hide');
+      $('#registrationFields').classList.add('hide');
+    }else e.textContent='บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง · '+error.message;
+  }
   finally{$('#go').disabled=false}
 };
 
@@ -580,6 +604,7 @@ $('#pwgo').onclick=async()=>{
 };
 $('#pw').addEventListener('keydown',event=>{if(event.key==='Enter')$('#pwgo').click()});
 setInterval(()=>{
+  if(!document.hidden)updateRegistrationState();
   if(summaryToken&&!document.hidden&&!$('#pSum').classList.contains('hide'))refresh();
 },30000);
 </script></body></html>
