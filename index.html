@@ -152,7 +152,7 @@ button.pw{border:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
 
 <section class="card" id="formCard">
   <div class='fh'><h2>แบบฟอร์มลงทะเบียน</h2><button type='button' class='clr' id='clr'>ล้างตัวกรองทั้งหมด</button></div>
-  <p class="mut">ลงทะเบียนได้ถึงเวลาจบรอบประชุม</p>
+  <p class="mut">ลงทะเบียนได้ถึง 17.00 น. ของวันประชุม (เวลาไทย)</p>
   <form id="f" novalidate onsubmit="return false">
     <label for="reg">ภาคที่สังกัด</label>
     <select id="reg"></select>
@@ -246,10 +246,9 @@ R.forEach(r=>{if(NB[r.id])r.b=NB[r.id];r.d=NB[r.id]?2:1});
 const ORD={1:[['bkk','n1','n2'],['ne1','ne2']],2:[['ctw','e'],['s1','s2']]};
 const ses=(r,br)=>r.bs?(br&&r.bs[br]?[[br].concat(r.bs[br])]:Object.keys(r.bs).map(k=>[k].concat(r.bs[k]))):[[''].concat(r.s)];
 const REGISTRATION_CLOSED = 'ปิดการลงทะเบียนสำหรับรอบของคุณแล้ว';
-function registrationClosed(day, range, now=Date.now()){
-  const [hour, minute] = range.split('–')[1].split(':').map(Number);
-  const end = Date.UTC(2026, 11, day, hour - 7, minute);
-  return now >= end;
+function registrationClosed(day, now=Date.now()){
+  const cutoff = Date.parse(`2026-12-${day}T17:00:00+07:00`);
+  return now >= cutoff;
 }
 const fmt=x=>DT[x[1]]+' เวลา '+x[2]+' น.';
 const byId=id=>R.find(r=>r.id===id);
@@ -297,7 +296,7 @@ function curBranch(){const r=byId($('#reg').value);return r&&r.b.length?$('#br')
 function selectedRoundClosed(){
   const r=byId($('#reg').value), branch=curBranch();
   const rounds=r?ses(r,branch):[];
-  return rounds.length>0 && rounds.every(round=>registrationClosed(round[1],round[2]));
+  return rounds.length>0 && rounds.every(round=>registrationClosed(round[1]));
 }
 function updateRegistrationState(){
   const closed=selectedRoundClosed();
